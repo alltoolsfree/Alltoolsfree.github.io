@@ -3,301 +3,410 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080f20">
-<meta name="description" content="ALLTOOLS FREE: ferramentas online gratuitas para cálculos, transporte, produção, produtividade e muito mais.">
-<title>ALLTOOLS FREE — Ferramentas gratuitas</title>
+<meta name="description" content="ALLTOOLS FREE: ferramentas online gratuitas de cálculos, transporte, produção e produtividade.">
+<title>ALLTOOLS FREE</title>
 <style>
-:root{--bg:#080f20;--panel:#101c33;--panel2:#142440;--blue:#238cff;--cyan:#42d6ed;--text:#f2f6ff;--muted:#9aabc5;--line:#253653;--green:#37d6a0}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 80% 0%,#142b50 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+body{margin:0;background:#080f20;color:#f2f6ff;font-family:Arial,sans-serif}
+header{background:#0b1427;border-bottom:1px solid #263957;padding:16px;position:sticky;top:0;z-index:5}
+nav,main{max-width:1150px;margin:auto}
+nav{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:900}.logo span{color:#42d6ed}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-header{position:sticky;top:0;z-index:10;background:#080f20ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{max-width:1200px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-size:22px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--cyan)}
-.navright{display:flex;gap:8px;align-items:center}
-.btn{border:1px solid var(--line);background:var(--panel2);color:white;padding:10px 14px;border-radius:11px;font-weight:700}
-.btn.primary{background:linear-gradient(120deg,#1675ec,#13a9ce);border:0}
-.btn:hover,.tool:hover{border-color:var(--blue)}
-main{max-width:1200px;margin:auto;padding:28px 20px 70px}
-.hero{padding:42px 28px;border:1px solid #24456c;border-radius:24px;background:linear-gradient(120deg,#102443,#102b4c 55%,#123d55);position:relative;overflow:hidden}
-.hero:after{content:"✦";position:absolute;right:7%;top:15%;font-size:110px;color:#ffffff0d}
-.eyebrow{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:2px}
-h1{font-size:clamp(32px,6vw,54px);line-height:1.05;margin:13px 0}
-.hero p{color:#c3d4eb;max-width:650px;line-height:1.65}
-.search{display:flex;gap:8px;margin-top:24px;max-width:620px}
-input,select,textarea{width:100%;background:#0a1528;border:1px solid var(--line);border-radius:10px;color:white;padding:12px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--blue)}
-.search input{background:#09172a}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:34px 0 16px}
-h2{font-size:21px;margin:0}
-.muted{color:var(--muted);font-size:13px}
-.categories{display:flex;gap:8px;overflow:auto;padding-bottom:8px}
-.cat{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:#c7d6eb;padding:9px 13px;border-radius:30px}
-.cat.active{background:#123d6a;border-color:var(--blue);color:white}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:13px}
-.tool{background:linear-gradient(145deg,#12213a,#0e192d);border:1px solid var(--line);border-radius:16px;padding:17px;text-align:left;color:white;min-height:145px;transition:.2s}
-.tool .emoji{font-size:25px}.tool h3{font-size:15px;margin:12px 0 6px}.tool p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
-.tooltop{display:flex;justify-content:space-between;align-items:center}
-.fav{background:none;border:0;color:#8da2c0;font-size:20px;padding:0}
-.fav.on{color:#ffd166}
-.special{border-color:#246c91;background:linear-gradient(145deg,#12334b,#10223c)}
-.support{margin-top:38px;padding:26px;border-radius:20px;border:1px solid #28537b;background:linear-gradient(120deg,#112b4a,#14233d);display:flex;justify-content:space-between;align-items:center;gap:20px}
-.support h2{font-size:24px}.support p{color:#c3d4eb;line-height:1.6;max-width:650px}
-footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--line);font-size:12px}
-.modal{position:fixed;inset:0;z-index:30;background:#030812d9;display:none;align-items:center;justify-content:center;padding:14px}
+main{padding:22px 16px 60px}
+.hero{padding:35px 22px;background:linear-gradient(120deg,#10294c,#123d55);border:1px solid #28547a;border-radius:20px}
+.hero h1{font-size:clamp(30px,6vw,48px);margin:12px 0}
+.hero p{color:#c5d6eb;line-height:1.6}
+input,select,textarea{width:100%;padding:12px;background:#09172a;color:white;border:1px solid #304665;border-radius:10px;margin-top:5px}
+label{display:block;font-size:13px;color:#c5d6eb;margin:14px 0 5px}
+button.btn{background:#192d4b;color:white;border:1px solid #365477;border-radius:10px;padding:11px 15px;font-weight:bold}
+button.primary{background:linear-gradient(120deg,#1675ec,#13a9ce);border:0}
+.search{display:flex;gap:8px;max-width:650px;margin-top:20px}
+.categories{display:flex;gap:8px;overflow:auto;margin:20px 0}
+.cat{white-space:nowrap;background:#142440;color:white;border:1px solid #304665;border-radius:30px;padding:9px 13px}
+.cat.active{background:#1267a5;border-color:#42b9ed}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:13px}
+.tool{background:#101e35;color:white;text-align:left;border:1px solid #293e5c;border-radius:15px;padding:17px;min-height:140px}
+.tool:hover{border-color:#279cf0}
+.tool h3{font-size:15px;margin:12px 0 6px}
+.tool p{font-size:12px;color:#9eafc9;line-height:1.5}
+.tool .emoji{font-size:25px}
+.sectionhead{margin:30px 0 15px}
+.support{margin-top:35px;padding:25px;background:#112b49;border:1px solid #31587d;border-radius:18px}
+.support p{color:#c5d6eb;line-height:1.6}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:12px}
 .modal.show{display:flex}
-.dialog{width:min(650px,100%);max-height:90vh;overflow:auto;background:#101d34;border:1px solid #345071;border-radius:20px;padding:22px}
-.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
-.dialoghead h2{font-size:21px}
-.close{border:0;background:#243653;color:white;border-radius:9px;padding:8px 12px}
-.field{margin:13px 0}.field label{display:block;font-size:13px;color:#c5d4e8;margin-bottom:7px}
-.rowfields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.result{background:#0a172b;border:1px solid #285071;border-radius:12px;padding:15px;margin-top:16px;line-height:1.65;overflow-wrap:anywhere}
-.result strong{color:var(--cyan)}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.small{font-size:11px;color:var(--muted);line-height:1.5}
+.dialog{background:#101e35;border:1px solid #365477;border-radius:18px;padding:20px;width:min(650px,100%);max-height:90vh;overflow:auto}
+.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.close{background:#263c5c;color:white;border:0;padding:9px;border-radius:8px}
+.field{margin:12px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result{background:#09172a;border:1px solid #285071;border-radius:12px;padding:15px;margin-top:15px;line-height:1.7;overflow-wrap:anywhere}
+.result strong{color:#42d6ed}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.small{font-size:11px;color:#9eafc9;line-height:1.6}
 .calc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.calc button{padding:15px 5px;border-radius:10px;border:1px solid var(--line);background:#192c49;color:white;font-size:18px}
-.calc button.op{background:#174b77}.calc button.equal{background:#087f9b}
-.calcdisplay{text-align:right;font-size:27px;font-weight:800;min-height:55px}
-.hidden{display:none!important}
-.photo{max-width:100%;max-height:260px;object-fit:contain;border-radius:12px;margin-top:12px}
-@media(max-width:600px){main{padding:18px 13px 50px}.hero{padding:28px 18px}.support{display:block}.rowfields{grid-template-columns:1fr}.nav{padding:12px}.logo{font-size:19px}}
+.calc button{background:#1a304f;color:white;border:1px solid #365477;border-radius:9px;padding:15px;font-size:18px}
+.calc button.op{background:#174c78}
+.calc button.equal{background:#087f9b}
+#display{font-size:27px;text-align:right;min-height:55px;overflow-wrap:anywhere}
+.photo{display:block;max-width:100%;max-height:260px;object-fit:contain;border-radius:12px;margin:12px auto}
+.photoButtons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.photoButtons button{padding:16px 8px}
+footer{text-align:center;color:#9eafc9;padding:25px;border-top:1px solid #263957;font-size:12px}
+@media(max-width:550px){.row{grid-template-columns:1fr}.hero{padding:25px 17px}.search{flex-direction:column}}
 </style>
 </head>
 <body>
-<header>
- <div class="nav">
-  <div class="logo">ALLTOOLS <span>FREE</span></div>
-  <div class="navright">
-   <button class="btn" onclick="toggleLang()" id="langBtn">🇧🇷 PT</button>
-   <button class="btn" onclick="showFavorites()">☆ Favoritos</button>
-  </div>
- </div>
-</header>
+<header><nav>
+<div class="logo">ALLTOOLS <span>FREE</span></div>
+<button class="btn" onclick="showFavorites()">⭐ Favoritos</button>
+</nav></header>
+
 <main>
- <section class="hero">
-  <div class="eyebrow">SIMPLES • GRATUITO • ONLINE</div>
-  <h1 id="heroTitle">Suas ferramentas.<br>Em um só lugar.</h1>
-  <p id="heroText">Calculadoras, conversores, ferramentas para transporte, produção e produtividade. Tudo gratuito e fácil de usar.</p>
-  <div class="search">
-   <input id="search" placeholder="🔎  Pesquisar uma ferramenta..." oninput="renderTools()">
-   <button class="btn primary" onclick="document.getElementById('search').focus()">Buscar</button>
-  </div>
- </section>
+<section class="hero">
+<div style="color:#42d6ed;font-weight:bold;letter-spacing:2px">SIMPLES • GRATUITO • ONLINE</div>
+<h1>Suas ferramentas.<br>Em um só lugar.</h1>
+<p>Calculadoras, conversores, ferramentas para transporte, produção e produtividade. Tudo gratuito e fácil de usar.</p>
+<div class="search">
+<input id="search" placeholder="🔎 Pesquisar ferramenta..." oninput="renderTools()">
+<button class="btn primary" onclick="renderTools()">Buscar</button>
+</div>
+</section>
 
- <div class="sectionhead"><h2>Explore as ferramentas</h2><span class="muted" id="count"></span></div>
- <div class="categories" id="categories"></div>
- <div class="grid" id="tools"></div>
+<div class="sectionhead"><h2>Explore nossas ferramentas</h2><span id="count" class="small"></span></div>
+<div id="categories" class="categories"></div>
+<div id="tools" class="grid"></div>
 
- <section class="support">
-  <div>
-   <div class="eyebrow">AJUDE O PROJETO A CRESCER</div>
-   <h2>Gostou do ALLTOOLS FREE?</h2>
-   <p>Ajude com qualquer valor! Sua contribuição voluntária ajuda a manter nossas ferramentas gratuitas, criar novidades e melhorar sua experiência.</p>
-   <span class="small">Toda contribuição é opcional. Obrigado por apoiar!</span>
-  </div>
-  <button class="btn primary" onclick="openDonation()">❤️ Quero apoiar</button>
- </section>
+<section class="support">
+<div style="color:#42d6ed;font-weight:bold">APOIE NOSSO PROJETO</div>
+<h2>Gostou do ALLTOOLS FREE?</h2>
+<p>Ajude com qualquer valor! Sua contribuição voluntária ajuda a manter nossas ferramentas gratuitas e criar novidades.</p>
+<button class="btn primary" onclick="donate()">❤️ Quero apoiar</button>
+<p class="small">Os meios de pagamento ainda serão configurados. Nenhum pagamento é solicitado nesta versão.</p>
+</section>
 </main>
-<footer>
- <div>ALLTOOLS FREE © 2026 — Ferramentas gratuitas para todos.</div>
- <p>Os resultados são estimativas e devem ser conferidos quando envolverem decisões comerciais, técnicas ou de segurança.</p>
- <p><a href="#" onclick="openPrivacy();return false" style="color:#65bfff">Privacidade e informações</a></p>
-</footer>
+
+<footer>ALLTOOLS FREE © 2026 — Ferramentas gratuitas para todos.</footer>
 
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
- <div class="dialog">
-  <div class="dialoghead"><h2 id="modalTitle">Ferramenta</h2><button class="close" onclick="closeModal()">✕</button></div>
-  <div id="modalBody"></div>
- </div>
+<div class="dialog">
+<div class="dialoghead"><h2 id="modalTitle">Ferramenta</h2><button class="close" onclick="closeModal()">✕</button></div>
+<div id="modalBody"></div>
+</div>
 </div>
 
 <script>
 const tools=[
-{id:"calc",name:"Calculadora",cat:"Matemática",icon:"🧮",desc:"Faça contas com as operações básicas."},
-{id:"percent",name:"Calculadora de porcentagem",cat:"Matemática",icon:"％",desc:"Descubra porcentagens e variações."},
-{id:"rule",name:"Regra de três",cat:"Matemática",icon:"📐",desc:"Resolva proporções facilmente."},
-{id:"discount",name:"Calculadora de desconto",cat:"Comercial",icon:"🏷️",desc:"Calcule descontos e preço final."},
-{id:"margin",name:"Margem e lucro",cat:"Comercial",icon:"💰",desc:"Calcule lucro, custo e margem."},
-{id:"words",name:"Contador de palavras",cat:"Produtividade",icon:"📝",desc:"Conte palavras, caracteres e linhas."},
-{id:"password",name:"Gerador de senhas",cat:"Produtividade",icon:"🔐",desc:"Crie senhas aleatórias."},
-{id:"qr",name:"Gerador de QR Code",cat:"Produtividade",icon:"▦",desc:"Gere QR Code a partir de um texto ou link."},
-{id:"temp",name:"Temperatura",cat:"Conversores",icon:"🌡️",desc:"Converta Celsius, Fahrenheit e Kelvin."},
-{id:"distance",name:"Distância",cat:"Conversores",icon:"📏",desc:"Converta quilômetros e milhas."},
-{id:"weight",name:"Peso",cat:"Conversores",icon:"⚖️",desc:"Converta kg, gramas e toneladas."},
-{id:"length",name:"Comprimento",cat:"Conversores",icon:"📐",desc:"Converta metros, centímetros e milímetros."},
-{id:"area",name:"Área",cat:"Conversores",icon:"⬜",desc:"Calcule área de retângulos."},
-{id:"volume",name:"Volume",cat:"Conversores",icon:"🧊",desc:"Calcule volume de caixas."},
-{id:"date",name:"Diferença entre datas",cat:"Produtividade",icon:"📅",desc:"Descubra quantos dias existem entre datas."},
-{id:"bmi",name:"Calculadora de IMC",cat:"Saúde",icon:"⚕️",desc:"Calcule o índice de massa corporal."},
-{id:"freight",name:"Frete Inteligente",cat:"Transporte",icon:"🚛",desc:"Estime custo por viagem e por tonelada."},
-{id:"stock",name:"Estoque Fácil",cat:"Indústria",icon:"📦",desc:"Calcule saldo de estoque."},
-{id:"production",name:"Calculadora de Produção",cat:"Indústria",icon:"🏭",desc:"Calcule rendimento e perdas."},
-{id:"cargo",name:"Carga Fácil",cat:"Transporte",icon:"🚚",desc:"Distribua unidades por blocos e compartimentos.",special:true},
-{id:"stones",name:"Identifica Pedras",cat:"Natureza",icon:"💎",desc:"Envie fotos e registre características de minerais.",special:true},
-{id:"fuel",name:"Consumo de combustível",cat:"Transporte",icon:"⛽",desc:"Calcule consumo médio e custo."},
-{id:"salary",name:"Calculadora de horas",cat:"Produtividade",icon:"⏱️",desc:"Calcule duração entre dois horários."},
-{id:"average",name:"Média simples",cat:"Matemática",icon:"📊",desc:"Calcule a média de vários números."},
-{id:"electric",name:"Consumo elétrico",cat:"Conversores",icon:"🔌",desc:"Estime o custo de energia de um aparelho."}
+["calc","Calculadora","Matemática","🧮","Contas com operações básicas."],
+["percent","Porcentagem","Matemática","％","Calcule porcentagens."],
+["rule","Regra de três","Matemática","📐","Resolva proporções."],
+["discount","Desconto","Comercial","🏷️","Calcule descontos e preços."],
+["margin","Margem e lucro","Comercial","💰","Calcule lucro e margem."],
+["words","Contador de palavras","Produtividade","📝","Conte palavras e caracteres."],
+["password","Gerador de senhas","Produtividade","🔐","Crie senhas aleatórias."],
+["qr","Gerador de QR Code","Produtividade","▦","Crie QR Codes."],
+["temp","Temperatura","Conversores","🌡️","Celsius, Fahrenheit e Kelvin."],
+["distance","Distância","Conversores","📏","Quilômetros e milhas."],
+["weight","Peso","Conversores","⚖️","Quilos, gramas e toneladas."],
+["length","Comprimento","Conversores","📐","Metros, centímetros e milímetros."],
+["area","Área","Matemática","⬜","Área de retângulos."],
+["volume","Volume","Matemática","🧊","Volume de caixas."],
+["date","Diferença entre datas","Produtividade","📅","Calcule dias entre datas."],
+["bmi","Calculadora de IMC","Saúde","⚕️","Calcule o índice de massa corporal."],
+["freight","Frete Inteligente","Transporte","🚛","Estime custos de transporte."],
+["stock","Estoque Fácil","Indústria","📦","Calcule saldo de estoque."],
+["production","Calculadora de Produção","Indústria","🏭","Calcule rendimento e perdas."],
+["cargo","Carga Fácil","Transporte","🚚","Distribua cargas por blocos."],
+["stones","Identifica Pedras","Natureza","💎","Registre fotos e características de minerais."],
+["fuel","Consumo de combustível","Transporte","⛽","Calcule consumo médio."],
+["average","Calculadora de média","Matemática","📊","Calcule a média de números."],
+["electric","Consumo elétrico","Conversores","🔌","Estime o custo de energia."]
 ];
-let category="Todas",favorites=JSON.parse(localStorage.getItem("atf_favs")||"[]"),history=JSON.parse(localStorage.getItem("atf_history")||"[]"),lang="pt";
+let category="Todas";
+let favorites=JSON.parse(localStorage.getItem("atf_favs")||"[]");
+let activeId="";
+let calcExpression="";
+let stoneImageURL="";
+
 const $=id=>document.getElementById(id);
-const num=id=>Number($(id).value);
-const fmt=n=>Number(n).toLocaleString("pt-BR",{maximumFractionDigits:4});
+function number(id){
+let el=$(id);
+if(!el)return 0;
+let value=String(el.value||"").trim().replace(/\s/g,"").replace(",",".");
+return value===""?0:Number(value);
+}
+function fmt(n){
+if(!Number.isFinite(n))return "Valor inválido";
+return n.toLocaleString("pt-BR",{maximumFractionDigits:4});
+}
 function renderCategories(){
- let cats=["Todas",...new Set(tools.map(t=>t.cat))];
- $("categories").innerHTML=cats.map(c=>`<button class="cat ${category===c?"active":""}" onclick="setCategory('${c}')">${c}</button>`).join("");
+let cats=["Todas",...new Set(tools.map(t=>t[2]))];
+$("categories").innerHTML=cats.map(c=>`<button class="cat ${c===category?"active":""}" onclick="setCategory('${c}')">${c}</button>`).join("");
 }
 function setCategory(c){category=c;renderCategories();renderTools()}
 function renderTools(){
- let q=$("search").value.toLowerCase();
- let list=tools.filter(t=>(category==="Todas"||t.cat===category)&&(`${t.name} ${t.desc} ${t.cat}`).toLowerCase().includes(q));
- $("count").textContent=list.length+" ferramentas";
- $("tools").innerHTML=list.map(t=>`<button class="tool ${t.special?"special":""}" onclick="openTool('${t.id}')"><div class="tooltop"><span class="emoji">${t.icon}</span><span><button class="fav ${favorites.includes(t.id)?"on":""}" onclick="event.stopPropagation();toggleFav('${t.id}')" aria-label="Favoritar">★</button></span></div><h3>${t.name}</h3><p>${t.desc}</p></button>`).join("")||'<p class="muted">Nenhuma ferramenta encontrada.</p>';
+let q=$("search").value.toLowerCase();
+let list=tools.filter(t=>(category==="Todas"||t[2]===category)&&t.slice(1).join(" ").toLowerCase().includes(q));
+$("count").textContent=list.length+" ferramentas";
+$("tools").innerHTML=list.map(t=>`
+<button class="tool" onclick="openTool('${t[0]}')">
+<div class="emoji">${t[3]}</div><h3>${t[1]}</h3><p>${t[4]}</p>
+</button>`).join("")||"<p>Nenhuma ferramenta encontrada.</p>";
 }
-function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem("atf_favs",JSON.stringify(favorites));renderTools()}
-function showFavorites(){category="Todas";$("search").value="";renderCategories();$("tools").innerHTML=tools.filter(t=>favorites.includes(t.id)).map(t=>`<button class="tool" onclick="openTool('${t.id}')"><span>${t.icon}</span><h3>${t.name}</h3><p>${t.desc}</p></button>`).join("")||"<p class='muted'>Você ainda não favoritou ferramentas.</p>";$("count").textContent="Seus favoritos"}
+function showFavorites(){
+category="Todas";renderCategories();
+let list=tools.filter(t=>favorites.includes(t[0]));
+$("count").textContent="Seus favoritos";
+$("tools").innerHTML=list.map(t=>`<button class="tool" onclick="openTool('${t[0]}')"><div class="emoji">${t[3]}</div><h3>${t[1]}</h3></button>`).join("")||"<p class='small'>Você ainda não tem favoritos.</p>";
+}
+function closeModal(){$("modal").classList.remove("show");}
 function openTool(id){
- let t=tools.find(x=>x.id===id);if(!t)return;
- $("modalTitle").textContent=t.icon+" "+t.name;
- $("modalBody").innerHTML=toolForm(id);
- $("modal").classList.add("show");
- history.unshift({name:t.name,date:new Date().toLocaleString("pt-BR")});history=history.slice(0,30);localStorage.setItem("atf_history",JSON.stringify(history));
+activeId=id;
+let t=tools.find(x=>x[0]===id);
+$("modalTitle").textContent=t[3]+" "+t[1];
+$("modalBody").innerHTML=formFor(id)+`
+<div class="actions">
+<button class="btn" onclick="toggleFavorite('${id}')">${favorites.includes(id)?"★ Remover favorito":"☆ Favoritar"}</button>
+<button class="btn" onclick="shareTool('${id}')">↗ Compartilhar</button>
+</div>`;
+$("modal").classList.add("show");
 }
-function closeModal(){$("modal").classList.remove("show")}
-function field(id,label,placeholder="",type="number"){return `<div class="field"><label>${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}"></div>`}
-function selectField(id,label,opts){return `<div class="field"><label>${label}</label><select id="${id}">${opts.map(x=>`<option>${x}</option>`).join("")}</select></div>`}
-function go(label="Calcular"){return `<button class="btn primary" onclick="runTool()">${label}</button><div id="result"></div>`}
-function toolForm(id){
+function field(id,label,placeholder="",type="number"){
+return `<div class="field"><label>${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}"></div>`;
+}
+function selectField(id,label,options){
+return `<div class="field"><label>${label}</label><select id="${id}">${options.map(x=>`<option>${x}</option>`).join("")}</select></div>`;
+}
+function calculateButton(label="Calcular"){
+return `<button class="btn primary" onclick="runTool()">${label}</button><div id="result"></div>`;
+}
+function formFor(id){
 switch(id){
-case"calc":return `<div class="result calcdisplay" id="display">0</div><div class="calc">${["7","8","9","÷","4","5","6","×","1","2","3","−","0",".","C","+","(",")","⌫","="].map(x=>`<button class="${["÷","×","−","+"].includes(x)?"op":x==="="?"equal":""}" onclick="calcKey('${x}')">${x}</button>`).join("")}</div><p class="small">Use os botões para montar sua conta.</p>`;
-case"percent":return field("a","Valor") + field("b","Porcentagem (%)")+go();
-case"rule":return `<p class="muted">Se A corresponde a B, quanto corresponde C?</p>`+field("a","A")+field("b","B")+field("c","C")+go();
-case"discount":return field("a","Preço original (R$)")+field("b","Desconto (%)")+go();
-case"margin":return field("a","Custo (R$)")+field("b","Preço de venda (R$)")+go();
-case"words":return `<div class="field"><label>Digite ou cole seu texto</label><textarea id="txt" rows="7" oninput="wordCount()"></textarea></div><div id="result" class="result">0 palavras • 0 caracteres</div>`;
-case"password":return field("a","Quantidade de caracteres (8 a 64)","16")+`<label><input id="symbols" type="checkbox" checked style="width:auto"> Incluir símbolos</label>`+go("Gerar senha");
-case"qr":return `<div class="field"><label>Texto ou endereço do site</label><input id="txt" type="text" placeholder="https://exemplo.com"></div>${go("Gerar QR Code")}<div id="qrimg"></div><p class="small">A geração da imagem utiliza um serviço externo. Não envie informações privadas.</p>`;
-case"temp":return field("a","Valor")+selectField("unit","Converter de",["Celsius","Fahrenheit","Kelvin"])+go();
-case"distance":return field("a","Valor")+selectField("unit","Converter de",["Quilômetros","Milhas"])+go();
-case"weight":return field("a","Valor")+selectField("unit","Converter de",["Quilogramas","Gramas","Toneladas"])+go();
-case"length":return field("a","Valor")+selectField("unit","Converter de",["Metros","Centímetros","Milímetros"])+go();
-case"area":return field("a","Comprimento (m)")+field("b","Largura (m)")+go();
-case"volume":return field("a","Comprimento (m)")+field("b","Largura (m)")+field("c","Altura (m)")+go();
-case"date":return `<div class="field"><label>Data inicial</label><input id="a" type="date"></div><div class="field"><label>Data final</label><input id="b" type="date"></div>${go()}`;
-case"bmi":return field("a","Peso (kg)")+field("b","Altura (metros)","1.75")+go("Calcular IMC")+`<p class="small">O IMC é uma medida geral de triagem, não é diagnóstico médico.</p>`;
-case"freight":return field("a","Distância total (km)")+field("b","Consumo do veículo (km/l)")+field("c","Preço do combustível (R$/l)")+field("d","Pedágios e outros custos (R$)")+field("e","Carga transportada (toneladas)")+go();
-case"stock":return field("a","Estoque inicial")+field("b","Entradas")+field("c","Saídas")+go();
-case"production":return field("a","Matéria-prima utilizada (kg)")+field("b","Produto final obtido (kg)")+go();
+case"calc":return `<div id="display" class="result">0</div><div class="calc">${["7","8","9","÷","4","5","6","×","1","2","3","−","0",".","C","+","(",")","⌫","="].map(x=>`<button class="${["÷","×","−","+"].includes(x)?"op":x==="="?"equal":""}" onclick="calcKey('${x}')">${x}</button>`).join("")}</div>`;
+case"percent":return field("a","Valor")+field("b","Porcentagem (%)")+calculateButton();
+case"rule":return field("a","A")+field("b","B")+field("c","C")+calculateButton("Calcular D");
+case"discount":return field("a","Preço original (R$)")+field("b","Desconto (%)")+calculateButton();
+case"margin":return field("a","Custo (R$)")+field("b","Preço de venda (R$)")+calculateButton();
+case"words":return `<label>Digite seu texto</label><textarea id="txt" rows="7" oninput="wordCount()"></textarea><div id="result" class="result">0 palavras • 0 caracteres</div>`;
+case"password":return field("a","Quantidade de caracteres (8 a 64)","16")+`<label><input id="symbols" type="checkbox" checked style="width:auto"> Incluir símbolos</label>`+calculateButton("Gerar senha");
+case"qr":return field("txt","Texto ou endereço do site","","text")+calculateButton("Gerar QR Code")+`<div id="qrimg"></div><p class="small">Usa serviço externo para gerar a imagem. Não envie informações privadas.</p>`;
+case"temp":return field("a","Valor")+selectField("unit","Converter de",["Celsius","Fahrenheit","Kelvin"])+calculateButton();
+case"distance":return field("a","Valor")+selectField("unit","Converter de",["Quilômetros","Milhas"])+calculateButton();
+case"weight":return field("a","Valor")+selectField("unit","Converter de",["Quilogramas","Gramas","Toneladas"])+calculateButton();
+case"length":return field("a","Valor")+selectField("unit","Converter de",["Metros","Centímetros","Milímetros"])+calculateButton();
+case"area":return field("a","Comprimento (m)")+field("b","Largura (m)")+calculateButton();
+case"volume":return field("a","Comprimento (m)")+field("b","Largura (m)")+field("c","Altura (m)")+calculateButton();
+case"date":return field("a","Data inicial","","date")+field("b","Data final","","date")+calculateButton();
+case"bmi":return field("a","Peso (kg)")+field("b","Altura (cm ou m)","Ex.: 175")+calculateButton("Calcular IMC")+`<p class="small">O IMC é uma referência geral de triagem, não um diagnóstico médico.</p>`;
+case"freight":return field("a","Distância total (km)")+field("b","Consumo do veículo (km/l)")+field("c","Preço do combustível (R$/l)")+field("d","Pedágios e outros custos (R$)")+field("e","Carga transportada (toneladas)")+calculateButton();
+case"stock":return field("a","Estoque inicial")+field("b","Entradas")+field("c","Saídas")+calculateButton();
+case"production":return field("a","Matéria-prima utilizada (kg)")+field("b","Produto final obtido (kg)")+calculateButton();
+case"fuel":return field("a","Distância percorrida (km)")+field("b","Combustível consumido (litros)")+field("c","Preço por litro (R$)")+calculateButton();
+case"average":return `<label>Números separados por vírgula</label><textarea id="txt" rows="3" placeholder="10, 8, 9, 7"></textarea>`+calculateButton();
+case"electric":return field("a","Potência do aparelho (W)")+field("b","Horas por dia")+field("c","Dias no mês")+field("d","Preço do kWh (R$)")+calculateButton();
 case"cargo":return cargoForm();
-case"stones":return `<p>Fotografe a pedra com boa iluminação e envie a imagem para visualizar e registrar as informações.</p><div class="field"><label>Foto da pedra</label><input id="stonePhoto" type="file" accept="image/*" capture="environment" onchange="previewStone(event)"></div><div id="preview"></div><div class="rowfields">${field("stoneWeight","Peso aproximado (g)")}${field("stoneSize","Comprimento (cm)")}</div>${selectField("stoneColor","Cor predominante",["Não sei","Branca","Transparente","Roxa","Verde","Azul","Vermelha","Amarela","Marrom","Preta","Mista"])}<div class="field"><label>Onde foi encontrada?</label><input id="stonePlace" placeholder="Cidade, região ou local"></div>${go("Registrar observações")}<p class="small">Esta versão não identifica minerais automaticamente nem avalia seu preço. A análise visual e o valor comercial exigem ferramentas especializadas e, em alguns casos, avaliação profissional.</p>`;
-case"fuel":return field("a","Distância percorrida (km)")+field("b","Combustível consumido (litros)")+field("c","Preço por litro (R$)")+go();
-case"salary":return `<div class="field"><label>Horário inicial</label><input id="a" type="time"></div><div class="field"><label>Horário final</label><input id="b" type="time"></div>${go()}`;
-case"average":return `<div class="field"><label>Números separados por vírgula</label><textarea id="txt" rows="3" placeholder="10, 8, 9, 7"></textarea></div>${go()}`;
-case"electric":return field("a","Potência do aparelho (W)")+field("b","Horas de uso por dia")+field("c","Dias de uso no mês")+field("d","Preço do kWh (R$)")+go();
+case"stones":return stonesForm();
 }
-return "";
+return "Ferramenta indisponível.";
 }
-function cargoForm(){return `
-<p class="muted">Distribua a carga entre blocos ou compartimentos. Informe os dados reais do veículo.</p>
-${selectField("vehicle","Tipo de veículo",["Caminhão","Carreta simples","Carreta LS","Bitrem","Rodotrem","Redobrem","Vanderleia","Graneleiro","Baú","Sider","Prancha","Romeu e Julieta","Outro"])}
-${selectField("cargoUnit","Tipo de carga",["Fardos","Sacos","Caixas","Paletes","Big Bags","Pacotes","Bobinas","Unidades","Outro"])}
-<div class="rowfields">${field("total","Quantidade total de unidades")}${field("blocks","Número de blocos ou compartimentos")}</div>
-<div class="rowfields">${field("rows","Fileiras por bloco")}${field("capacity","Capacidade máxima por bloco (opcional)")}</div>
-<div class="rowfields">${field("unitWeight","Peso por unidade em kg (opcional)")}${field("limitWeight","Limite de carga informado pelo usuário (kg, opcional)")}</div>
-${selectField("distribution","Forma de distribuição",["Distribuição igual automática","Distribuir o restante nos últimos blocos","Distribuição personalizada por bloco"])}
-<div class="field" id="customWrap"><label>Quantidades por bloco (separadas por vírgula, para distribuição personalizada)</label><input id="customBlocks" placeholder="50, 50, 51, 49"></div>
-<button class="btn primary" onclick="runCargo()">Calcular distribuição</button>
-<div id="result"></div>
-<p class="small">Planejamento matemático, não certificação de segurança. Confira dimensões, peso bruto, limites por eixo, centro de gravidade, amarração, estabilidade e legislação com profissionais e documentação do veículo.</p>`}
-function result(html){$("result").innerHTML=`<div class="result">${html}</div><div class="actions"><button class="btn" onclick="copyResult()">📋 Copiar resultado</button><button class="btn" onclick="window.print()">🖨️ Imprimir</button></div>`}
-function copyResult(){let el=$("result");if(el)navigator.clipboard?.writeText(el.innerText).then(()=>alert("Resultado copiado!")).catch(()=>alert("Não foi possível copiar automaticamente."))}
+function showResult(html){
+$("result").innerHTML=`<div class="result">${html}</div><div class="actions"><button class="btn" onclick="copyResult()">📋 Copiar resultado</button><button class="btn" onclick="window.print()">🖨️ Imprimir</button></div>`;
+}
+function copyResult(){
+let text=$("result")?.innerText||"";
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(()=>alert("Resultado copiado!")).catch(()=>alert("Não foi possível copiar."));
+}else{alert(text);}
+}
 function runTool(){
-let a=num("a"),b=num("b"),c=num("c"),d=num("d"),e=num("e"),r="";
-switch(currentTool()){
-case"percent":r=`${fmt(b)}% de ${fmt(a)} = <strong>${fmt(a*b/100)}</strong>`;break;
-case"rule":r=`Resultado: <strong>${fmt(b*c/a)}</strong>`;break;
-case"discount":r=`Desconto: <strong>R$ ${fmt(a*b/100)}</strong><br>Preço final: <strong>R$ ${fmt(a-a*b/100)}</strong>`;break;
-case"margin":r=`Lucro: <strong>R$ ${fmt(b-a)}</strong><br>Margem sobre a venda: <strong>${fmt((b-a)/b*100)}%</strong>`;break;
-case"password":{let n=Math.max(8,Math.min(64,Math.floor(a||16))),chars="abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"+($("symbols").checked?"!@#$%&*_-+=":"");let p="";for(let i=0;i<n;i++)p+=chars[Math.floor(Math.random()*chars.length)];r=`Sua senha: <strong>${p}</strong>`;break}
-case"temp":{let v=a,u=$("unit").value;if(u==="Celsius")r=`Fahrenheit: <strong>${fmt(v*9/5+32)} °F</strong><br>Kelvin: ${fmt(v+273.15)} K`;else if(u==="Fahrenheit")r=`Celsius: <strong>${fmt((v-32)*5/9)} °C</strong><br>Kelvin: ${fmt((v-32)*5/9+273.15)} K`;else r=`Celsius: <strong>${fmt(v-273.15)} °C</strong><br>Fahrenheit: ${fmt((v-273.15)*9/5+32)} °F`;break}
-case"distance":r=$("unit").value==="Quilômetros"?`${fmt(a)} km = <strong>${fmt(a*.621371)} milhas</strong>`:`${fmt(a)} milhas = <strong>${fmt(a/0.621371)} km</strong>`;break;
-case"weight":{let kg=$("unit").value==="Quilogramas"?a:$("unit").value==="Gramas"?a/1000:a*1000;r=`<strong>${fmt(kg)} kg</strong><br>${fmt(kg*1000)} gramas<br>${fmt(kg/1000)} toneladas`;break}
-case"length":{let m=$("unit").value==="Metros"?a:$("unit").value==="Centímetros"?a/100:a/1000;r=`<strong>${fmt(m)} metros</strong><br>${fmt(m*100)} centímetros<br>${fmt(m*1000)} milímetros`;break}
+let a=number("a"),b=number("b"),c=number("c"),d=number("d"),e=number("e"),r="";
+switch(activeId){
+case"percent":
+if(!Number.isFinite(a*b/100))break;
+r=`${fmt(b)}% de ${fmt(a)} = <strong>${fmt(a*b/100)}</strong>`;break;
+case"rule":
+if(a===0){r="O valor A não pode ser zero.";break}
+r=`Resultado D: <strong>${fmt(b*c/a)}</strong>`;break;
+case"discount":
+r=`Desconto: <strong>R$ ${fmt(a*b/100)}</strong><br>Preço final: <strong>R$ ${fmt(a-a*b/100)}</strong>`;break;
+case"margin":
+if(b===0){r="O preço de venda não pode ser zero.";break}
+r=`Lucro: <strong>R$ ${fmt(b-a)}</strong><br>Margem sobre a venda: <strong>${fmt((b-a)/b*100)}%</strong>`;break;
+case"password":{
+let n=Math.max(8,Math.min(64,Math.floor(a||16)));
+let chars="abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"+($("symbols").checked?"!@#$%&*_-+=":"");
+let p="";
+for(let i=0;i<n;i++)p+=chars[Math.floor(Math.random()*chars.length)];
+r=`Senha gerada: <strong>${p}</strong>`;break;
+}
+case"qr":{
+let v=$("txt").value.trim();
+if(!v){r="Digite um texto ou endereço.";break}
+$("qrimg").innerHTML=`<img class="photo" alt="QR Code" src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(v)}">`;
+r="QR Code gerado abaixo.";break;
+}
+case"temp":{
+let u=$("unit").value,v=a;
+if(u==="Celsius")r=`Fahrenheit: <strong>${fmt(v*9/5+32)} °F</strong><br>Kelvin: ${fmt(v+273.15)} K`;
+if(u==="Fahrenheit")r=`Celsius: <strong>${fmt((v-32)*5/9)} °C</strong><br>Kelvin: ${fmt((v-32)*5/9+273.15)} K`;
+if(u==="Kelvin")r=`Celsius: <strong>${fmt(v-273.15)} °C</strong><br>Fahrenheit: ${fmt((v-273.15)*9/5+32)} °F`;
+break;
+}
+case"distance":
+r=$("unit").value==="Quilômetros"?`${fmt(a)} km = <strong>${fmt(a*.621371)} milhas</strong>`:`${fmt(a)} milhas = <strong>${fmt(a/0.621371)} km</strong>`;break;
+case"weight":{
+let kg=$("unit").value==="Quilogramas"?a:$("unit").value==="Gramas"?a/1000:a*1000;
+r=`<strong>${fmt(kg)} kg</strong><br>${fmt(kg*1000)} gramas<br>${fmt(kg/1000)} toneladas`;break;
+}
+case"length":{
+let m=$("unit").value==="Metros"?a:$("unit").value==="Centímetros"?a/100:a/1000;
+r=`<strong>${fmt(m)} metros</strong><br>${fmt(m*100)} centímetros<br>${fmt(m*1000)} milímetros`;break;
+}
 case"area":r=`Área: <strong>${fmt(a*b)} m²</strong>`;break;
 case"volume":r=`Volume: <strong>${fmt(a*b*c)} m³</strong> (${fmt(a*b*c*1000)} litros)`;break;
-case"date":{let x=new Date($("a").value+"T12:00:00"),y=new Date($("b").value+"T12:00:00");r=`Diferença: <strong>${Math.abs(Math.round((y-x)/86400000))} dias</strong>`;break}
-case"bmi":{let v=a/(b*b);r=`IMC: <strong>${fmt(v)}</strong><br>Este número é apenas uma referência geral, não um diagnóstico.`;break}
-case"freight":{let fuel=a/b*c,total=fuel+d;r=`Combustível estimado: <strong>R$ ${fmt(fuel)}</strong><br>Custo total informado: <strong>R$ ${fmt(total)}</strong><br>Custo por km: R$ ${fmt(total/a)}<br>Custo por tonelada: ${e>0?"R$ "+fmt(total/e):"Informe a carga em toneladas"}`;break}
+case"date":{
+let x=new Date($("a").value+"T12:00:00"),y=new Date($("b").value+"T12:00:00");
+if(isNaN(x)||isNaN(y)){r="Informe as duas datas.";break}
+r=`Diferença: <strong>${Math.abs(Math.round((y-x)/86400000))} dias</strong>`;break;
+}
+case"bmi":{
+let h=b>3?b/100:b;
+if(a<=0||h<=0){r="Informe peso e altura válidos.";break}
+let v=a/(h*h);
+let classification=v<18.5?"Abaixo do peso":v<25?"Faixa considerada adequada":v<30?"Sobrepeso":v<35?"Obesidade grau I":v<40?"Obesidade grau II":"Obesidade grau III";
+r=`IMC: <strong>${fmt(v)}</strong><br>Classificação geral: <strong>${classification}</strong><br><span class="small">A classificação não substitui avaliação profissional e pode não ser adequada para todas as pessoas.</span>`;break;
+}
+case"freight":{
+if(a<=0||b<=0){r="Distância e consumo devem ser maiores que zero.";break}
+let fuel=a/b*c,total=fuel+d;
+r=`Combustível estimado: <strong>R$ ${fmt(fuel)}</strong><br>Custo total informado: <strong>R$ ${fmt(total)}</strong><br>Custo por km: R$ ${fmt(total/a)}<br>Custo por tonelada: ${e>0?"R$ "+fmt(total/e):"Informe a carga em toneladas"}`;break;
+}
 case"stock":r=`Saldo final: <strong>${fmt(a+b-c)} unidades</strong>`;break;
-case"production":r=`Rendimento: <strong>${fmt(b/a*100)}%</strong><br>Diferença entre entrada e produto final: ${fmt(a-b)} kg`;break;
-case"stones":r=`Informações registradas. Peso: ${$("stoneWeight").value||"não informado"} g. Comprimento: ${$("stoneSize").value||"não informado"} cm. Cor: ${$("stoneColor").value}. Local: ${$("stonePlace").value||"não informado"}.<br><br><strong>Não é uma identificação mineralógica.</strong>`;break;
-case"fuel":r=`Consumo médio: <strong>${fmt(a/b)} km/l</strong><br>Custo total: R$ ${fmt(b*c)}`;break;
-case"salary":{let x=$("a").value.split(":").map(Number),y=$("b").value.split(":").map(Number),mins=(y[0]*60+y[1])-(x[0]*60+x[1]);if(mins<0)mins+=1440;r=`Duração: <strong>${Math.floor(mins/60)} h ${mins%60} min</strong>`;break}
-case"average":{let arr=$("txt").value.split(/[,;\s]+/).map(Number).filter(Number.isFinite);r=`Média: <strong>${fmt(arr.reduce((x,y)=>x+y,0)/arr.length)}</strong><br>Quantidade de números: ${arr.length}`;break}
-case"electric":{let kwh=a/1000*b*c;r=`Consumo mensal: <strong>${fmt(kwh)} kWh</strong><br>Custo estimado: <strong>R$ ${fmt(kwh*d)}</strong>`;break}
-case"qr":{let v=$("txt").value.trim();if(!v){r="Digite um texto ou endereço.";break}$("qrimg").innerHTML=`<img class="photo" alt="QR Code" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(v)}"><p class="small">QR Code criado por serviço externo.</p>`;r="QR Code gerado abaixo.";break}
+case"production":
+if(a<=0){r="A matéria-prima deve ser maior que zero.";break}
+r=`Rendimento: <strong>${fmt(b/a*100)}%</strong><br>Diferença entre entrada e produto final: ${fmt(a-b)} kg`;break;
+case"fuel":
+if(b<=0){r="Informe o consumo de combustível maior que zero.";break}
+r=`Consumo médio: <strong>${fmt(a/b)} km/l</strong><br>Custo do combustível: R$ ${fmt(b*c)}`;break;
+case"average":{
+let arr=$("txt").value.split(/[,;\s]+/).filter(x=>x.trim()!=="").map(x=>Number(x.replace(",",".")));
+if(!arr.length||arr.some(x=>!Number.isFinite(x))){r="Informe números válidos separados por vírgula.";break}
+r=`Média: <strong>${fmt(arr.reduce((x,y)=>x+y,0)/arr.length)}</strong><br>Quantidade: ${arr.length}`;break;
 }
-result(r||"Confira os valores informados.");
+case"electric":{
+let kwh=a/1000*b*c;
+r=`Consumo mensal: <strong>${fmt(kwh)} kWh</strong><br>Custo estimado: <strong>R$ ${fmt(kwh*d)}</strong>`;break;
 }
-let activeId="";
-function currentTool(){return activeId}
-const originalOpenTool=openTool;
-openTool=function(id){activeId=id;originalOpenTool(id)}
-function wordCount(){let t=$("txt").value;$("result").innerHTML=`<strong>${(t.trim().match(/\S+/g)||[]).length}</strong> palavras • ${t.length} caracteres • ${(t.match(/\n/g)||[]).length+1} linhas`}
-function previewStone(ev){let f=ev.target.files[0];if(!f)return;let url=URL.createObjectURL(f);$("preview").innerHTML=`<img class="photo" src="${url}" alt="Prévia da pedra">`}
-function runCargo(){
-let total=+$("total").value,blocks=+$("blocks").value,rows=+$("rows").value||1,cap=+$("capacity").value||Infinity,weight=+$("unitWeight").value||0,limit=+$("limitWeight").value||Infinity;
-if(!Number.isInteger(total)||!Number.isInteger(blocks)||total<0||blocks<1){result("Informe quantidades inteiras válidas.");return}
-let arr=[],mode=$("distribution").value;
-if(mode==="Distribuição personalizada por bloco"){
-arr=$("customBlocks").value.split(",").map(x=>Number(x.trim()));
-if(arr.length!==blocks||arr.some(x=>!Number.isInteger(x)||x<0)){result("Informe uma quantidade inteira para cada bloco.");return}
-}else{
-let base=Math.floor(total/blocks),rest=total%blocks;
-arr=Array.from({length:blocks},(_,i)=>base+(mode==="Distribuição igual automática"&&i<rest?1:mode!=="Distribuição igual automática"&&i>=blocks-rest?1:0));
+case"stones":{
+r=`Registro salvo nesta sessão.<br>Peso: ${$("stoneWeight").value||"Não informado"} g<br>Comprimento: ${$("stoneSize").value||"Não informado"} cm<br>Cor: ${$("stoneColor").value}<br>Local: ${$("stonePlace").value||"Não informado"}<br><br><strong>Esta versão não identifica minerais automaticamente nem avalia o valor comercial.</strong>`;break;
 }
-let sum=arr.reduce((x,y)=>x+y,0),over=arr.some(x=>x>cap),weightTotal=sum*weight,perBlock=arr.map((x,i)=>`Bloco ${i+1}: <strong>${x} unidades</strong> — ${Math.ceil(x/rows)} por fileira, aproximadamente`).join("<br>");
-let html=`Veículo: <strong>${$("vehicle").value}</strong><br>Tipo: ${$("cargoUnit").value}<br>Total distribuído: <strong>${sum} / ${total}</strong><br>Blocos: <strong>${blocks}</strong><br>Fileiras por bloco: ${rows}<hr>${perBlock}<hr>Peso estimado: <strong>${weight?fmt(weightTotal)+" kg":"não informado"}</strong><br>${over?"⚠️ Algum bloco ultrapassa a capacidade informada.<br>":""}${weightTotal>limit?"⚠️ Peso total ultrapassa o limite informado.<br>":""}${sum!==total?"⚠️ A soma dos blocos não corresponde ao total solicitado.<br>":"Distribuição total conferida matematicamente."}`;
-result(html);
 }
-let calcExpression="";
+showResult(r||"Confira os valores informados.");
+}
+function wordCount(){
+let t=$("txt").value;
+$("result").innerHTML=`<div class="result"><strong>${(t.trim().match(/\S+/g)||[]).length}</strong> palavras • ${t.length} caracteres • ${(t.match(/\n/g)||[]).length+1} linhas</div>`;
+}
 function calcKey(k){
 if(k==="C")calcExpression="";
 else if(k==="⌫")calcExpression=calcExpression.slice(0,-1);
-else if(k==="="){try{let v=safeCalc(calcExpression);calcExpression=String(v)}catch(e){$("display").textContent="Erro";return}}
-else calcExpression+=k;
+else if(k==="="){
+try{calcExpression=String(safeCalc(calcExpression))}
+catch(e){$("display").textContent="Expressão inválida";return}
+}else calcExpression+=k;
 $("display").textContent=calcExpression.replace(/\*/g,"×").replace(/\//g,"÷")||"0";
 }
 function safeCalc(s){
 s=s.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/\s/g,"");
 let tokens=s.match(/\d*\.?\d+|[()+\-*/]/g)||[];
-if(tokens.join("")!==s||!tokens.length)throw Error();
+if(!tokens.length||tokens.join("")!==s)throw Error();
 let i=0;
 function expr(){let v=term();while(tokens[i]==="+"||tokens[i]==="-"){let op=tokens[i++],n=term();v=op==="+"?v+n:v-n}return v}
 function term(){let v=factor();while(tokens[i]==="*"||tokens[i]==="/"){let op=tokens[i++],n=factor();if(op==="/"&&n===0)throw Error();v=op==="*"?v*n:v/n}return v}
-function factor(){if(tokens[i]==="-"){i++;return-factor()}if(tokens[i]==="+"){i++;return factor()}if(tokens[i]==="("){i++;let v=expr();if(tokens[i++]!==")")throw Error();return v}let n=Number(tokens[i++]);if(!Number.isFinite(n))throw Error();return n}
+function factor(){
+if(tokens[i]==="-"){i++;return-factor()}
+if(tokens[i]==="+"){i++;return factor()}
+if(tokens[i]==="("){i++;let v=expr();if(tokens[i++]!==")")throw Error();return v}
+let n=Number(tokens[i++]);if(!Number.isFinite(n))throw Error();return n;
+}
 let v=expr();if(i!==tokens.length||!Number.isFinite(v))throw Error();return Math.round(v*1e10)/1e10;
 }
-function openDonation(){
+function cargoForm(){
+return `<p class="small">Distribua unidades entre blocos ou compartimentos. Informe os dados reais do veículo.</p>
+${selectField("vehicle","Tipo de veículo",["Caminhão","Carreta simples","Carreta LS","Bitrem","Rodotrem","Redobrem","Vanderleia","Graneleiro","Baú","Sider","Prancha","Romeu e Julieta","Outro"])}
+${selectField("cargoUnit","Tipo de carga",["Fardos","Sacos","Caixas","Paletes","Big Bags","Pacotes","Bobinas","Unidades","Outro"])}
+<div class="row">${field("total","Quantidade total")}${field("blocks","Número de blocos")}</div>
+<div class="row">${field("rows","Fileiras por bloco","1")}${field("capacity","Capacidade máxima por bloco (opcional)")}</div>
+<div class="row">${field("unitWeight","Peso por unidade (kg, opcional)")}${field("limitWeight","Limite total informado (kg, opcional)")}</div>
+${selectField("distribution","Distribuição",["Igual automática","Restante nos últimos blocos","Personalizada"])}
+${field("customBlocks","Quantidades por bloco (personalizada)","50, 50, 51")}
+<button class="btn primary" onclick="runCargo()">Calcular distribuição</button><div id="result"></div>
+<p class="small">Planejamento matemático, não certificação de segurança. Confira limites por eixo, peso, dimensões, centro de gravidade, amarração, estabilidade e legislação do veículo.</p>`;
+}
+function runCargo(){
+let total=Number($("total").value),blocks=Number($("blocks").value),rows=Number($("rows").value)||1;
+if(!Number.isInteger(total)||!Number.isInteger(blocks)||total<0||blocks<1||rows<1){showResult("Informe quantidades inteiras válidas.");return}
+let arr=[];
+if($("distribution").value==="Personalizada"){
+arr=$("customBlocks").value.split(",").map(x=>Number(x.trim()));
+if(arr.length!==blocks||arr.some(x=>!Number.isInteger(x)||x<0)){showResult("Informe uma quantidade inteira para cada bloco, separada por vírgula.");return}
+}else{
+let base=Math.floor(total/blocks),rest=total%blocks;
+arr=Array.from({length:blocks},(_,i)=>base+(i<rest?1:0));
+}
+let sum=arr.reduce((x,y)=>x+y,0),cap=Number($("capacity").value)||Infinity;
+let weight=Number($("unitWeight").value)||0,limit=Number($("limitWeight").value)||Infinity;
+let html=`Veículo: <strong>${$("vehicle").value}</strong><br>Tipo: ${$("cargoUnit").value}<br>Total distribuído: <strong>${sum} / ${total}</strong><br>Blocos: ${blocks}<hr>`;
+arr.forEach((x,i)=>html+=`Bloco ${i+1}: <strong>${x} unidades</strong> — aproximadamente ${fmt(x/rows)} por fileira<br>`);
+html+=`<hr>Peso estimado: <strong>${weight?fmt(sum*weight)+" kg":"Não informado"}</strong><br>`;
+if(arr.some(x=>x>cap))html+="⚠️ Algum bloco excede a capacidade informada.<br>";
+if(sum*weight>limit)html+="⚠️ Peso total excede o limite informado.<br>";
+if(sum!==total)html+="⚠️ A soma não corresponde ao total solicitado.<br>";
+else html+="Distribuição conferida matematicamente.";
+showResult(html);
+}
+function stonesForm(){
+return `<p>Escolha como deseja enviar a foto da pedra:</p>
+<div class="photoButtons">
+<button class="btn primary" onclick="document.getElementById('cameraInput').click()">📷 Tirar foto</button>
+<button class="btn primary" onclick="document.getElementById('galleryInput').click()">🖼️ Escolher da galeria</button>
+</div>
+<input id="cameraInput" type="file" accept="image/*" capture="environment" style="display:none" onchange="stonePreview(event)">
+<input id="galleryInput" type="file" accept="image/*" style="display:none" onchange="stonePreview(event)">
+<div id="stonePreview"></div>
+<div class="row">${field("stoneWeight","Peso aproximado (g)")}${field("stoneSize","Comprimento (cm)")}</div>
+${selectField("stoneColor","Cor predominante",["Não sei","Branca","Transparente","Roxa","Verde","Azul","Vermelha","Amarela","Marrom","Preta","Mista"])}
+${field("stonePlace","Onde foi encontrada?","Cidade ou região","text")}
+<button class="btn primary" onclick="runTool()">Registrar informações</button>
+<div id="result"></div>
+<p class="small">Esta versão permite fotografar ou escolher uma imagem, mas ainda não identifica automaticamente o mineral. A identificação e a avaliação comercial podem exigir análise especializada.</p>`;
+}
+function stonePreview(ev){
+let file=ev.target.files[0];if(!file)return;
+if(!file.type.startsWith("image/")){alert("Escolha um arquivo de imagem.");return}
+if(stoneImageURL)URL.revokeObjectURL(stoneImageURL);
+stoneImageURL=URL.createObjectURL(file);
+$("stonePreview").innerHTML=`<img class="photo" src="${stoneImageURL}" alt="Prévia da pedra"><p class="small">Foto selecionada: ${file.name}</p>`;
+}
+function toggleFavorite(id){
+favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+localStorage.setItem("atf_favs",JSON.stringify(favorites));
+openTool(id);
+}
+function shareTool(id){
+let url=location.origin+location.pathname+"#"+id;
+if(navigator.share)navigator.share({title:"ALLTOOLS FREE",url});
+else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>alert("Endereço copiado!"));
+else alert(url);
+}
+function donate(){
 $("modalTitle").textContent="❤️ Apoie o ALLTOOLS FREE";
-$("modalBody").innerHTML=`<p>Gostou do nosso projeto? Sua contribuição voluntária ajuda a manter as ferramentas gratuitas e desenvolver novas funcionalidades.</p><div class="result"><strong>Obrigado por apoiar!</strong><br>Em breve disponibilizaremos os links oficiais de Pix, Mercado Pago e PayPal nesta área.</div><p class="small">Os dados de recebimento ainda não foram configurados. Não faça pagamentos por links não oficiais.</p>`;
+$("modalBody").innerHTML="<p>Gostou do projeto? Sua contribuição ajuda a manter as ferramentas gratuitas e desenvolver novidades.</p><div class='result'>Obrigado pelo apoio!<br>Os links oficiais de Pix, Mercado Pago e PayPal ainda serão configurados.</div><p class='small'>Não faça pagamentos por links não oficiais.</p>";
 $("modal").classList.add("show");
-}
-function openPrivacy(){
-$("modalTitle").textContent="Privacidade e informações";
-$("modalBody").innerHTML=`<p>O ALLTOOLS FREE está em desenvolvimento. Algumas ferramentas processam informações diretamente no navegador. Não insira senhas, dados bancários ou informações confidenciais.</p><p>O QR Code utiliza um serviço externo. A foto enviada na ferramenta de pedras é apenas visualizada nesta versão; não há identificação automática por IA.</p><p>Os cálculos são estimativas e devem ser conferidos antes de decisões importantes.</p>`;
-$("modal").classList.add("show");
-}
-function toggleLang(){
-lang=lang==="pt"?"en":"pt";
-$("langBtn").textContent=lang==="pt"?"🇧🇷 PT":"🇺🇸 EN";
-$("heroTitle").innerHTML=lang==="pt"?"Suas ferramentas.<br>Em um só lugar.":"Your tools.<br>All in one place.";
-$("heroText").textContent=lang==="pt"?"Calculadoras, conversores, ferramentas para transporte, produção e produtividade. Tudo gratuito e fácil de usar.":"Calculators, converters and tools for transport, production and productivity. Free and easy to use.";
-$("search").placeholder=lang==="pt"?"🔎  Pesquisar uma ferramenta...":"🔎  Search for a tool...";
 }
 renderCategories();renderTools();
 </script>
